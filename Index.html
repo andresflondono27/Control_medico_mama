@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Control Médico Post-Cirugía Cardíaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #fff9f4;
+    --red-deep: #8b1a1a;
+    --red-mid: #c0392b;
+    --red-soft: #e8c4c4;
+    --red-pale: #fdf0f0;
+    --gold: #c9a84c;
+    --gold-light: #f5e6c0;
+    --charcoal: #2c2c2c;
+    --gray-mid: #6b6b6b;
+    --gray-light: #d4d0cb;
+    --green-soft: #2d7a4f;
+    --green-pale: #e8f5ee;
+    --blue-soft: #1a4f7a;
+    --blue-pale: #e8f0f8;
+    --shadow: 0 4px 24px rgba(139,26,26,0.08);
+    --shadow-hover: 0 8px 32px rgba(139,26,26,0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 10% 0%, rgba(192,57,43,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 100%, rgba(201,168,76,0.06) 0%, transparent 50%);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--red-deep) 0%, #6b1212 100%);
+    color: white;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(139,26,26,0.3);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-left { display: flex; align-items: center; gap: 18px; }
+  .heart-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.08); }
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .header p { font-size: 0.85rem; opacity: 0.75; margin-top: 2px; }
+  .patient-name {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    color: white;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    min-width: 200px;
+    text-align: center;
+  }
+  .patient-name::placeholder { color: rgba(255,255,255,0.6); }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: var(--warm-white);
+    border-bottom: 2px solid var(--red-soft);
+    padding: 0 40px;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    padding: 16px 24px;
+    border: none;
+    background: none;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--gray-mid);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { color: var(--red-mid); }
+  .tab-btn.active { color: var(--red-deep); border-bottom-color: var(--red-deep); font-weight: 600; }
+  .tab-icon { font-size: 1.1rem; }
+
+  /* MAIN */
+  .main { padding: 32px 40px; max-width: 1200px; margin: 0 auto; }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--red-deep);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    border: 1px solid rgba(139,26,26,0.08);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: var(--shadow-hover); }
+
+  /* BUTTONS */
+  .btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--red-deep); color: white; }
+  .btn-primary:hover { background: var(--red-mid); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139,26,26,0.3); }
+  .btn-secondary { background: var(--gold); color: white; }
+  .btn-secondary:hover { background: #b8962e; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--red-deep); border: 2px solid var(--red-soft); }
+  .btn-outline:hover { background: var(--red-pale); }
+  .btn-green { background: var(--green-soft); color: white; }
+  .btn-green:hover { background: #235f3c; transform: translateY(-1px); }
+  .btn-danger { background: transparent; color: #c0392b; border: 1.5px solid #e8c4c4; font-size: 0.8rem; padding: 5px 10px; }
+  .btn-danger:hover { background: #fdf0f0; }
+  .btn-blue { background: var(--blue-soft); color: white; }
+  .btn-blue:hover { background: #13395c; }
+
+  /* FORM ELEMENTS */
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--red-mid); box-shadow: 0 0 0 3px rgba(192,57,43,0.1); }
+  label { font-size: 0.82rem; font-weight: 600; color: var(--gray-mid); margin-bottom: 5px; display: block; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .form-grid { display: grid; gap: 16px; }
+  .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-grid.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  /* MEDICATION LIST */
+  .med-list { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+  .med-card {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--red-soft);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    transition: all 0.2s;
+  }
+  .med-card:hover { border-color: var(--red-mid); box-shadow: 0 4px 16px rgba(139,26,26,0.1); }
+  .med-info { flex: 1; min-width: 200px; }
+  .med-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--red-deep); font-weight: 600; }
+  .med-detail { font-size: 0.83rem; color: var(--gray-mid); margin-top: 4px; }
+  .med-times { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .time-pill {
+    background: var(--red-pale);
+    border: 1px solid var(--red-soft);
+    color: var(--red-deep);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .med-stock {
+    text-align: center;
+    min-width: 80px;
+  }
+  .stock-num { font-size: 1.6rem; font-weight: 700; color: var(--charcoal); line-height: 1; }
+  .stock-label { font-size: 0.75rem; color: var(--gray-mid); }
+  .stock-low { color: #c0392b !important; }
+  .med-actions { display: flex; gap: 8px; flex-direction: column; }
+
+  /* READINGS TABLE */
+  .readings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  .readings-table th {
+    background: var(--red-deep);
+    color: white;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .readings-table th:first-child { border-radius: var(--radius-sm) 0 0 0; }
+  .readings-table th:last-child { border-radius: 0 var(--radius-sm) 0 0; }
+  .readings-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--red-pale);
+    font-size: 0.88rem;
+    vertical-align: middle;
+  }
+  .readings-table tr:last-child td { border-bottom: none; }
+  .readings-table tr:nth-child(even) td { background: var(--red-pale); }
+  .readings-table tr:hover td { background: var(--gold-light); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .badge-normal { background: var(--green-pale); color: var(--green-soft); }
+  .badge-high { background: #fde8e8; color: #c0392b; }
+  .badge-low { background: var(--blue-pale); color: var(--blue-soft); }
+  .badge-warning { background: var(--gold-light); color: #8b6914; }
+
+  /* REMINDERS */
+  .reminder-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .reminder-item {
+    background: white;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--gray-light);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+  }
+  .reminder-item.active-reminder { border-color: var(--gold); background: var(--gold-light); }
+  .reminder-time-badge {
+    background: var(--red-deep);
+    color: white;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 70px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .reminder-label { flex: 1; }
+  .reminder-label strong { display: block; font-size: 0.95rem; color: var(--charcoal); }
+  .reminder-label span { font-size: 0.82rem; color: var(--gray-mid); }
+  .toggle-switch {
+    position: relative; width: 44px; height: 24px; cursor: pointer;
+  }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+  .toggle-slider {
+    position: absolute; top:0; left:0; right:0; bottom:0;
+    background: var(--gray-light);
+    border-radius: 24px;
+    transition: 0.3s;
+  }
+  .toggle-slider:before {
+    content: '';
+    position: absolute;
+    height: 18px; width: 18px;
+    left: 3px; top: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  input:checked + .toggle-slider { background: var(--green-soft); }
+  input:checked + .toggle-slider:before { transform: translateX(20px); }
+
+  /* STATS OVERVIEW */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    border: 1.5px solid transparent;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .stat-card.red { border-color: var(--red-soft); }
+  .stat-card.green { border-color: #a8d5bc; }
+  .stat-card.gold { border-color: #e8d5a0; }
+  .stat-card.blue { border-color: #a8c4e0; }
+  .stat-icon { font-size: 2rem; margin-bottom: 8px; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+  .stat-card.red .stat-value { color: var(--red-deep); }
+  .stat-card.green .stat-value { color: var(--green-soft); }
+  .stat-card.gold .stat-value { color: #8b6914; }
+  .stat-card.blue .stat-value { color: var(--blue-soft); }
+  .stat-label { font-size: 0.8rem; color: var(--gray-mid); margin-top: 4px; font-weight: 500; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(44,44,44,0.5);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: var(--radius);
+    padding: 32px;
+    width: 90%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(44,44,44,0.3);
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--red-deep);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+
+  /* TOAST */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    background: var(--charcoal);
+    color: white;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease;
+    max-width: 320px;
+  }
+  .toast.success { background: var(--green-soft); }
+  .toast.warning { background: #c47a0c; }
+  .toast.error { background: #c0392b; }
+  @keyframes slideIn { from { transform: translateX(100%); opacity:0; } to { transform: translateX(0); opacity:1; } }
+
+  /* PRINT / DOWNLOAD STYLES */
+  .download-bar {
+    background: var(--gold-light);
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .download-bar-text { font-size: 0.88rem; color: #7a5c10; }
+  .download-bar-text strong { display: block; font-size: 0.95rem; color: #5a3f08; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header { padding: 20px 20px; flex-wrap: wrap; gap: 12px; }
+    .main { padding: 20px 16px; }
+    .tabs { padding: 0 16px; }
+    .form-grid.cols-2, .form-grid.cols-3, .form-grid.cols-4 { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ALARM NOTIFICATION */
+  .alarm-banner {
+    display: none;
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+    z-index: 250;
+    background: linear-gradient(135deg, var(--red-deep), #6b1212);
+    color: white;
+    padding: 18px 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(139,26,26,0.4);
+    text-align: center;
+    min-width: 300px;
+    animation: pulse-banner 1s ease infinite;
+  }
+  .alarm-banner.show { display: block; }
+  @keyframes pulse-banner {
+    0%,100% { box-shadow: 0 8px 32px rgba(139,26,26,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(139,26,26,0.7); }
+  }
+  .alarm-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 6px; }
+  .alarm-banner p { font-size: 0.88rem; opacity: 0.85; }
+  .alarm-dismiss { margin-top: 12px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 6px 16px; border-radius: 20px; cursor: pointer; font-family: 'Source Sans 3', sans-serif; }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-mid);
+  }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.4; }
+  .empty-state p { font-size: 0.95rem; }
+
+  /* CHART MINI */
+  .chart-container { position: relative; height: 180px; margin-top: 12px; }
+  canvas { max-height: 180px; }
+</style>
+</head>
+<body>
+
+<!-- ALARM BANNER -->
+<div class="alarm-banner" id="alarmBanner">
+  <h3>💊 Hora del Medicamento</h3>
+  <p id="alarmMessage">Es hora de tomar su medicación</p>
+  <button class="alarm-dismiss" onclick="dismissAlarm()">Entendido ✓</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="heart-icon">❤️</div>
+    <div>
+      <h1>Control Médico Cardíaco</h1>
+      <p>Registro Post-Cirugía de Corazón Abierto</p>
+    </div>
+  </div>
+  <input class="patient-name" id="patientName" type="text" placeholder="✏️ Nombre del paciente..." oninput="saveData()">
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('dashboard')"><span class="tab-icon">📊</span> Resumen</button>
+  <button class="tab-btn" onclick="switchTab('medicamentos')"><span class="tab-icon">💊</span> Medicamentos</button>
+  <button class="tab-btn" onclick="switchTab('presion')"><span class="tab-icon">🩺</span> Presión Arterial</button>
+  <button class="tab-btn" onclick="switchTab('azucar')"><span class="tab-icon">🩸</span> Glucosa</button>
+  <button class="tab-btn" onclick="switchTab('recordatorios')"><span class="tab-icon">⏰</span> Recordatorios</button>
+  <button class="tab-btn" onclick="switchTab('informe')"><span class="tab-icon">📋</span> Informe Médico</button>
+</div>
+
+<div class="main">
+
+  <!-- ========================= DASHBOARD ========================= -->
+  <div class="section active" id="tab-dashboard">
+    <div class="section-header">
+      <div class="section-title">📊 Resumen del Día</div>
+      <div id="currentDateTime" style="font-size:0.88rem;color:var(--gray-mid);"></div>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card red">
+        <div class="stat-icon">💊</div>
+        <div class="stat-value" id="statMeds">0</div>
+        <div class="stat-label">Medicamentos</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">🩺</div>
+        <div class="stat-value" id="statBP">—</div>
+        <div class="stat-label">Última Presión</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">🩸</div>
+        <div class="stat-value" id="statGlucose">—</div>
+        <div class="stat-label">Última Glucosa</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-value" id="statReminders">0</div>
+        <div class="stat-label">Recordatorios</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex-wrap:wrap;">
+      <div class="card">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--red-deep);font-size:1.1rem;margin-bottom:14px;">🕐 Próximas Tomas</h3>
+        <div id="nextDoses">
+          <div class="empty-state"><div class="empty-icon">💊</div><p>Agregue medicamentos para ver las tomas</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-family:'Playfair Display',serif;color:var(--red-deep);font-size:1.1rem;margin-bottom:14px;">📈 Tendencia Reciente</h3>
+        <div id="recentTrend">
+          <div class="empty-state"><div class="empty-icon">📊</div><p>Registre lecturas para ver tendencias</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notas del día -->
+    <div class="card" style="margin-top:20px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--red-deep);font-size:1.1rem;margin-bottom:14px;">📝 Notas del Día</h3>
+      <textarea id="dailyNotes" rows="4" placeholder="Cómo se siente hoy, síntomas, observaciones para el médico..." oninput="saveData()" style="resize:vertical;"></textarea>
+      <div style="text-align:right;margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveNote()">💾 Guardar Nota</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= MEDICAMENTOS ========================= -->
+  <div class="section" id="tab-medicamentos">
+    <div class="section-header">
+      <div class="section-title">💊 Medicamentos</div>
+      <button class="btn btn-primary" onclick="openModal('medModal')">+ Agregar Medicamento</button>
+    </div>
+
+    <div id="medList" class="med-list">
+      <div class="empty-state card"><div class="empty-icon">💊</div><p>No hay medicamentos registrados.<br>Haga clic en <strong>+ Agregar Medicamento</strong> para comenzar.</p></div>
+    </div>
+  </div>
+
+  <!-- ========================= PRESIÓN ARTERIAL ========================= -->
+  <div class="section" id="tab-pres
